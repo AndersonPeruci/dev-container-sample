@@ -1,0 +1,63 @@
+{
+	"name": "Python 3 Recent Stable",
+	// A tag "3" sempre aponta para a versão estável mais recente (ex: 3.14)
+	"image": "mcr.microsoft.com/devcontainers/python:3",
+
+	"features": {
+		"ghcr.io/devcontainers/features/aws-cli:1": {
+			"version": "latest"
+		}
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.vscode-pylint",
+				"ms-python.black-formatter", // Formatador moderno e estável
+				"charliermarsh.ruff", // Linter extremamente rápido (tendência atual)
+				"eamodio.gitlens", // Extensão para controle de versão Git
+				"hashicorp.terraform", // Extensão para Terraform, caso esteja usando infraestrutura como código
+				"pkief.material-icon-theme", // Ícones modernos para arquivos e pastas
+				"esbenp.prettier-vscode", // Prettier para formatação de código (suporta várias linguagens)
+				"redhat.vscode-yaml", // Extensão para edição de arquivos YAML, útil para configurações e CI/CD
+				"davidanson.vscode-markdownlint", // Linter para arquivos Markdown, útil para documentação
+				"github.copilot-chat", // GitHub Copilot Chat para assistência de codificação baseada em IA
+				"amazonwebservices.aws-toolkit-vscode" // Extensão para integração com AWS, caso esteja usando serviços da Amazon
+			],
+			"settings": {
+				// Python & Linting
+				"python.defaultInterpreterPath": "/usr/local/bin/python",
+				"python.analysis.typeCheckingMode": "basic",
+				"editor.formatOnSave": true,
+				"editor.defaultFormatter": "ms-python.black-formatter",
+				"[python]": {
+					"editor.codeActionsOnSave": {
+						"source.fixAll.ruff": "explicit",
+						"source.organizeImports.ruff": "explicit"
+					}
+				},
+				// Estética
+				"workbench.iconTheme": "material-icon-theme",
+				// Prettier para YAML e Markdown
+				"[yaml]": {
+					"editor.defaultFormatter": "esbenp.prettier-vscode"
+				},
+				"[markdown]": {
+					"editor.defaultFormatter": "esbenp.prettier-vscode"
+				},
+				// Terraform
+				"terraform.languageServer.enable": true,
+				// Configurações do Git dentro do editor
+				"git.enableSmartCommit": true,
+				"git.confirmSync": false,
+				"git.autofetch": true
+			}
+		}
+	},
+
+	// Comando para garantir que o PIP esteja atualizado e instale suas libs
+	"postCreateCommand": "python -m pip install --upgrade pip && pip install -r requirements.txt && uvicorn main:app --reload",
+
+	"remoteUser": "vscode"
+}
