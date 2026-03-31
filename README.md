@@ -5,6 +5,8 @@
 ![Style: Functional](https://img.shields.io/badge/style-container-purple)
 ![Status: Finished](https://img.shields.io/badge/status-finished-success)
 
+[Portuguese documentation](README.pt_br.md)
+
 This project is configured to run in an isolated environment using **Dev Containers**.
 
 ## 📥 Pré-requisitos

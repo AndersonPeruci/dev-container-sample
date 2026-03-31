@@ -1,4 +1,4 @@
-# Sample Project
+# Dev Container - Exemplo de projeto
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Python Version](https://img.shields.io/badge/python-3.13%2B-blue)
